@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Payment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  font-family:Arial, sans-serif;
+  background:#f4f6f8;
+}
+.container{
+  max-width:420px;
+  margin:40px auto;
+  background:#fff;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  text-align:center;
+}
+h2{ margin-bottom:5px; }
+.price{
+  font-size:26px;
+  font-weight:bold;
+  color:#27ae60;
+}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  font-size:16px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+.buy{
+  background:#000;
+  color:#fff;
+}
+.submit{
+  background:#27ae60;
+  color:#fff;
+}
+input{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+.qr-box{
+  display:none;
+  margin-top:20px;
+}
+.qr-box img{
+  width:220px;
+}
+.note{
+  font-size:13px;
+  color:#555;
+  margin-top:10px;
+}
+.secure{
+  margin-top:20px;
+  font-size:13px;
+  color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Buy Now</h2>
+  <div class="price">₹499</div>
+
+  <button class="buy" onclick="showQR()">Pay Using UPI</button>
+
+  <div class="qr-box" id="qrBox">
+    <img src="upi-qr.png" alt="UPI QR">
+    <p>Scan & Pay ₹499</p>
+
+    <input id="utr" placeholder="Enter UTR / Transaction ID">
+
+    <button class="submit" onclick="submitPayment()">Submit Payment</button>
+
+    <div class="note">
+      Payment verify hone ke baad access diya jayega.
+    </div>
+  </div>
+
+  <div class="secure">
+    🔒 100% Secure UPI Payment<br>
+    📞 Support: WhatsApp Available
+  </div>
+</div>
+
+<script>
+function showQR(){
+  document.getElementById("qrBox").style.display="block";
+}
+
+function submitPayment(){
+  var utr = document.getElementById("utr").value;
+  if(utr.length < 6){
+    alert("Please enter valid UTR number");
+    return;
+  }
+
+  var msg = `Payment Done%0AAmount: ₹499%0AUTR: ${utr}`;
+  var whatsapp = "https://wa.me/91XXXXXXXXXX?text=" + msg;
+  window.open(whatsapp,"_blank");
+
+  alert("Payment submitted successfully!");
+}
+</script>
+
+</body>
+</html>
